@@ -1,5 +1,32 @@
 # NHA-5-031
 
-<img width="1344" height="757" alt="Screenshot 2026-12-08 192901" src="https://github.com/user-attachments/assets/4c6ead99-64e6-4815-86d3-79190c937a1b" />
+# Data Behind Egypt
 
-<img width="1344" height="756" alt="Screenshot 2026-12-08 193118" src="https://github.com/user-attachments/assets/ade0db7c-6eda-4794-bebf-11174ba991d1" />
+A data engineering, analytics, and AI assistant project that gathers, cleans, centralizes, and visualizes data on **Egyptian monuments, museums, artifacts, and historical/archaeological sites**.
+
+## Project Overview & Goal
+
+Information about Egyptian monuments, museums, artifacts, and archaeological sites is often scattered across different websites, pages, and raw files. **Data Behind Egypt** brings these collections into a unified pipeline and analytics layer so visitors, researchers, and travelers can:
+
+* Explore museum collections, artifacts, monuments, and historical/archaeological sites in one place.
+* Browse sites across Egypt to plan trips ahead of time and discover lesser-known spots before traveling.
+* Inspect geographic distribution and category patterns through an interactive dashboard and map.
+* Query curated museum data in English or Arabic through a persistent Telegram chatbot.
+
+---
+
+## Architecture
+
+```text
+Web Sources (Ministry of Tourism, Bibliotheca Alexandrina, GEM, etc.)
+   │
+   ▼
+Python Web Scraping (BeautifulSoup4, Selenium, Pandas, openpyxl, re, json, csv, time)
+   │  └── Raw CSV / Excel files
+   ▼
+Databricks Data Warehouse (Medallion Architecture — SQL, Spark SQL, Python)
+   ├── Bronze : Raw ingested records preserved cleanly
+   ├── Silver : Cleaned text, standardized fields, deduplicated records, explicit null handling
+   └── Gold   : Curated, analysis-ready tables & exports (filtered columns for downstream use)
+   ├──▶ Power BI Dashboard (Charts & Egypt Map visualization)
+   └──▶ Databricks Job -> Telegram AI Chatbot (Gemini + python-telegram-bot, asyncio & threading)
