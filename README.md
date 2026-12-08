@@ -1,5 +1,7 @@
 # NHA-5-031
 
+<img width="3000" height="1688" alt="DEPI Team 31 — Data Behind Egypt Infographic_page-0001" src="https://github.com/user-attachments/assets/702bbbcb-adf7-40e3-a765-ca66645cd007" />
+
 # Data Behind Egypt
 
 A data engineering, analytics, and AI assistant project that gathers, cleans, centralizes, and visualizes data on **Egyptian monuments, museums, artifacts, and historical/archaeological sites**.
